@@ -1,0 +1,13 @@
+/target
+/.cache
+/out
+/scratch
+*.wav
+*.mp4
+*.webm
+*.ogv
+*.mkv
+*.rar
+*.png
+!findings/gallery/*.png
+.DS_Store

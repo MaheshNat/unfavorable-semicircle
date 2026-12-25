@@ -1,0 +1,53 @@
+[
+  {
+    "id": "qt5webkit",
+    "sha256": "2b1e9a06384632dd66bf6a3adf350e9b6ee4ae111753a2c333ca955d36da1c14",
+    "hint": "pass --ref with Qt5WebKit.dll from Shotcut 16.05 for 64-bit Windows"
+  },
+  {
+    "id": "cef_2272_x64",
+    "sha256": "100148a54e1ab84a6b7285d7a6b4bc93b4677e4dbc5a7dc349def137228fcf5d",
+    "hashed": "unsigned_image",
+    "hint": "pass --ref with the 64-bit libcef.dll (CEF 3.2272.2029) from Rockstar Social Club 1.1.6.8"
+  },
+  {
+    "id": "cef_2623_epic",
+    "sha256": "78ce71042e1582dc9a0822138a1553495b9febe635674b40cf45ebc261593dfb",
+    "hint": "pass --ref with Epic's 64-bit libcef.dll built in June 2016 (CEF 3.2623.1395)"
+  },
+  {
+    "id": "cnc3_launcher",
+    "sha256": "ea6c9209c1888dd69982ac1d7723ed24a8527b24f5c7ace2515cfd9b000dadcc",
+    "hint": "pass --ref with CNC3.exe from the official 1.09 patch"
+  },
+  {
+    "id": "cnc3_game",
+    "sha256": "fffafc9ae8cf30e494ac1ee20cdf267bb39591b93b5558eac73f99ab16f57e1b",
+    "hint": "pass --ref with cnc3game.dat version 1.6, as unpacked from the official 1.09 patch"
+  },
+  {
+    "id": "fairy_tail_preview",
+    "sha256": "e3035dfef5d96f5cc808e30c6b52484b4b4a49efa098cd4d2411186aa9eb33f0",
+    "hint": "pass --ref with the 30-second iTunes preview (.m4a) of Fairy Tail Theme by Taylor Davis and Lara de Wit"
+  },
+  {
+    "id": "unity_player_4_6_5",
+    "sha256": "68e610072339a24cf33e16851cbd4105fd033bcbd8db1b0e014d332405badc8e",
+    "hint": "pass --ref with the 32-bit win32_nondevelopment player_win.exe unpacked from Unity 4.6.5f1's Windows installer (1.6 GB)"
+  },
+  {
+    "id": "doom3_1_3_1",
+    "sha256": "0582aa5652a3eda51d82d6afea0f7df11a35e4dcd5b764223efb545c6c2307a8",
+    "hint": "pass --ref with DOOM3.exe unpacked from id Software's Doom 3 1.3.1 patch for Windows"
+  },
+  {
+    "id": "agcore_5_1_20513",
+    "sha256": "f4eff71d43b65e859f5d4dc225aa145cf1fcd24050caeef2470f3b38670d3ab0",
+    "hint": "pass --ref with agcore.dll (coreDLL) unpacked from Microsoft Silverlight 5.1.20513.0"
+  },
+  {
+    "id": "jfxwebkit_8u66_x64",
+    "sha256": "f1d94a26aeaf632411af56f7fe5b0170866cf8212a9d8de7836339788107c9b4",
+    "hint": "pass --ref with 64-bit Oracle jfxwebkit.dll (8u66 x64, 39,310,432 bytes)"
+  }
+]

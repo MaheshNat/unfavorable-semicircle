@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unfavorable Semicircle findings",
+  "description": "Each line of findings.jsonl, series.jsonl and connections.jsonl matches one definition below.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/finding"
+    },
+    {
+      "$ref": "#/$defs/series"
+    },
+    {
+      "$ref": "#/$defs/connection"
+    }
+  ],
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "series_id": {
+      "description": "Channel/series. YT1-YT3 are the YouTube channels, TW Twitter, SN Stabilitory Newing, OT other accounts, ALL the whole archive.",
+      "type": "string",
+      "pattern": "^(YT1|YT2|YT3|TW|SN|OT|ALL)/[A-Z0-9_]+$"
+    },
+    "tier": {
+      "description": "S: hidden message or exact outside source file. A: human-recognizable subject, place, document, sculpture or media. B: construction mechanism, signal transform or toolchain detail. C: container, encoding, calibration correction or archive quirk. NULL: calibrated negative search or refuted claim.",
+      "enum": [
+        "S",
+        "A",
+        "B",
+        "C",
+        "NULL"
+      ]
+    },
+    "status": {
+      "description": "final: nothing left to prove. survived: an attack failed. checked: repeated independently. proposed: one result, or a check is unfinished. broken: refuted. paused: on hold.",
+      "enum": [
+        "final",
+        "survived",
+        "checked",
+        "proposed",
+        "broken",
+        "paused"
+      ]
+    },
+    "credit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "contribution"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contribution": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "value",
+        "context"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "control": {
+      "description": "A decoy, reversed, shifted or planted test, and what it gave.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "observed"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "witness": {
+      "description": "A recording the evidence came from. independent is true only for a real second source, not for a sole copy or a copy from the same upload.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "copy",
+        "independent"
+      ],
+      "properties": {
+        "copy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independent": {
+          "type": "boolean"
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "tier",
+        "status",
+        "series",
+        "novelty",
+        "community_credits",
+        "claim",
+        "summary",
+        "verification",
+        "limits",
+        "reproduce"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tier": {
+          "$ref": "#/$defs/tier"
+        },
+        "tags": {
+          "description": "Optional attributes that apply across any tier (for example, fourth_wall on an S, A, B or C finding).",
+          "type": "array",
+          "items": {
+            "enum": [
+              "fourth_wall"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "audit": {
+          "description": "Optional cross-model audit verdict and calibrated P(true) judgement (distinct from measured statistics).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verdict",
+            "calibrated_p_true",
+            "basis"
+          ],
+          "properties": {
+            "verdict": {
+              "enum": [
+                "accepted",
+                "partial",
+                "pending",
+                "inconclusive",
+                "rejected",
+                "refuted"
+              ]
+            },
+            "calibrated_p_true": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basis": {
+              "enum": [
+                "independent_new_code",
+                "replayed_code",
+                "read_only_audit"
+              ]
+            }
+          }
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/series_id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "novelty": {
+          "description": "new: first shown by this work. inherited_reproved: found earlier, proved again here. community_known: already public; credits required.",
+          "enum": [
+            "new",
+            "inherited_reproved",
+            "community_known"
+          ]
+        },
+        "community_credits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/credit"
+          }
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "independent_checks",
+            "adversarial_attacks",
+            "blind_tests",
+            "controls",
+            "witnesses",
+            "key_metrics"
+          ],
+          "properties": {
+            "independent_checks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "adversarial_attacks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "blind_tests": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "controls": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/control"
+              }
+            },
+            "witnesses": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/witness"
+              }
+            },
+            "key_metrics": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/metric"
+              }
+            }
+          }
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "reproduce": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "runnable",
+            "just_target",
+            "command",
+            "script",
+            "source_ids"
+          ],
+          "properties": {
+            "runnable": {
+              "type": "boolean"
+            },
+            "just_target": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "command": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "script": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "broken"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tier": {
+                "const": "NULL"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "novelty": {
+                "const": "community_known"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "community_credits": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "final",
+                  "survived"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "verification": {
+                "properties": {
+                  "adversarial_attacks": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "checked"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "verification": {
+                "properties": {
+                  "independent_checks": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "disputed",
+        "summary",
+        "open_questions",
+        "findings",
+        "connections"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/series_id"
+        },
+        "slug": {
+          "$ref": "#/$defs/slug"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disputed": {
+          "description": "True when the link to the original maker is disputed.",
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slug"
+          },
+          "uniqueItems": true
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slug"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "level",
+        "status",
+        "directed",
+        "from",
+        "to",
+        "claim",
+        "evidence",
+        "community_credits",
+        "limits"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "description": "source: shared outside material. toolchain: shared method or program. link: material reused between series.",
+          "enum": [
+            "source",
+            "toolchain",
+            "link"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "directed": {
+          "description": "True only when the evidence shows which way the material moved.",
+          "type": "boolean"
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/series_id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/series_id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slug"
+          },
+          "uniqueItems": true
+        },
+        "community_credits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/credit"
+          }
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}
